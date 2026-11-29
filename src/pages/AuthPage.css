@@ -278,3 +278,276 @@
   height: auto;
   margin-bottom: 8px;
 }
+/* ============ Animations et petits détails de vie ============ */
+
+/* Entrée de la carte */
+@keyframes auth-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.auth-container {
+  animation: auth-card-in 0.6s ease;
+}
+
+/* Les éléments des formulaires apparaissent en cascade */
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.auth-container form > * {
+  animation: auth-rise 0.5s ease backwards;
+}
+
+.auth-container form > :nth-child(1) { animation-delay: 0.05s; }
+.auth-container form > :nth-child(2) { animation-delay: 0.12s; }
+.auth-container form > :nth-child(3) { animation-delay: 0.18s; }
+.auth-container form > :nth-child(4) { animation-delay: 0.24s; }
+.auth-container form > :nth-child(5) { animation-delay: 0.3s; }
+.auth-container form > :nth-child(6) { animation-delay: 0.36s; }
+.auth-container form > :nth-child(7) { animation-delay: 0.42s; }
+.auth-container form > :nth-child(8) { animation-delay: 0.48s; }
+
+/* Logo : apparition, puis flottement léger */
+@keyframes auth-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.auth-container form > .auth-logo {
+  animation: auth-rise 0.5s ease 0.05s backwards,
+    auth-float 5s ease-in-out 0.6s infinite;
+}
+
+/* Champ actif : halo vert doux */
+.auth-container input:focus {
+  border-color: var(--sauge);
+  background: var(--blanc);
+  box-shadow: 0 0 0 4px rgba(140, 158, 143, 0.22);
+}
+
+/* Boutons : léger soulèvement au survol */
+.auth-container button {
+  transition: background 0.2s, opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.auth-container button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.auth-container button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.auth-container .mobile-switch button:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Lueurs douces dans le panneau noir */
+.toggle-panel {
+  z-index: 1;
+}
+
+.toggle::before,
+.toggle::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.toggle::before {
+  top: -80px;
+  left: 62%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(140, 158, 143, 0.32), transparent 65%);
+  animation: auth-glow-a 12s ease-in-out infinite alternate;
+}
+
+.toggle::after {
+  bottom: -90px;
+  left: 8%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(217, 207, 192, 0.22), transparent 65%);
+  animation: auth-glow-b 15s ease-in-out infinite alternate;
+}
+
+@keyframes auth-glow-a {
+  to {
+    transform: translate(-70px, 190px) scale(1.25);
+  }
+}
+
+@keyframes auth-glow-b {
+  to {
+    transform: translate(80px, -150px) scale(1.2);
+  }
+}
+
+/* Mini-démo : trois tâches qui se cochent en boucle */
+.task-demo {
+  width: 100%;
+  max-width: 250px;
+  margin: 18px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--blanc);
+}
+
+.demo-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(217, 207, 192, 0.5);
+  border-radius: 6px;
+  animation: demo-box 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+.demo-check svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: var(--noir);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: demo-tick 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+.demo-label {
+  position: relative;
+  animation: demo-text 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+.demo-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 55%;
+  width: 0;
+  height: 1.5px;
+  background: var(--sable);
+  animation: demo-strike 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+@keyframes demo-box {
+  0%,
+  12% {
+    background: transparent;
+    border-color: rgba(217, 207, 192, 0.5);
+  }
+  18%,
+  82% {
+    background: var(--sable);
+    border-color: var(--sable);
+  }
+  90%,
+  100% {
+    background: transparent;
+    border-color: rgba(217, 207, 192, 0.5);
+  }
+}
+
+@keyframes demo-tick {
+  0%,
+  12% {
+    stroke-dashoffset: 24;
+  }
+  20%,
+  82% {
+    stroke-dashoffset: 0;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: 24;
+  }
+}
+
+@keyframes demo-strike {
+  0%,
+  14% {
+    width: 0;
+  }
+  24%,
+  82% {
+    width: 100%;
+  }
+  90%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes demo-text {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  24%,
+  82% {
+    opacity: 0.55;
+  }
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Respect des utilisateurs qui ont demandé moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  .auth-container,
+  .auth-container form > *,
+  .auth-container form > .auth-logo,
+  .toggle::before,
+  .toggle::after,
+  .demo-check,
+  .demo-check svg,
+  .demo-label,
+  .demo-label::after {
+    animation: none !important;
+  }
+}
