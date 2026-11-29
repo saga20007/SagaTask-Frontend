@@ -113,7 +113,12 @@ function AuthPage() {
   };
 
   return (
-    <div className="auth-page">
+        <div className="auth-page">
+      <div className="mobile-hero" aria-hidden="true">
+        <p className="mobile-hero-title">Organise tes journées</p>
+        <TaskDemo />
+      </div>
+
       <div className={`auth-container ${isSignUp ? "active" : ""}`}>
         {/* Formulaire d'inscription */}
         <div className="form-container sign-up">
