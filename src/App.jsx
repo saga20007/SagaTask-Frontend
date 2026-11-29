@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import AuthPage from "./pages/AuthPage";
 import Todos from "./pages/Todos";
 import PrivateRoute from "./components/PrivateRoute";
+import VerifyEmail from "./pages/VerifyEmail";
 
 function Home() {
   return localStorage.getItem("token") ? (
@@ -25,6 +26,7 @@ function App() {
           </PrivateRoute>
         }
       />
+      <Route path="/verify" element={<VerifyEmail />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

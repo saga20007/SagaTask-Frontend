@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import API from "../services/api";
-import "./AuthPage.css";
 import logo from "../assets/sagatask-logo.png";
+import "./AuthPage.css";
 
 function AuthPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // true = on montre l'inscription, false = on montre la connexion
+  // true = on montre l'inscription, false = la connexion
   const [isSignUp, setIsSignUp] = useState(location.pathname === "/register");
 
   const [loginData, setLoginData] = useState({ email: "", password: "" });
@@ -46,7 +46,14 @@ function AuthPage() {
       localStorage.setItem("token", res.data.token);
       navigate("/todos");
     } catch (err) {
-      setError(err.response?.data?.error || "Impossible de contacter le serveur");
+      const data = err.response?.data;
+      // Compte créé mais email pas encore vérifié : direction la saisie du code
+      if (err.response?.status === 403 && data?.code === "EMAIL_NOT_VERIFIED") {
+        sessionStorage.setItem("pendingEmail", data.email);
+        navigate("/verify", { state: { email: data.email, justSent: false } });
+        return;
+      }
+      setError(data?.error || "Impossible de contacter le serveur");
     } finally {
       setLoading(false);
     }
@@ -58,7 +65,18 @@ function AuthPage() {
     setSuccess("");
     setLoading(true);
     try {
-      await API.post("/auth/register", registerData);
+      const res = await API.post("/auth/register", registerData);
+
+      if (res.data.needsVerification) {
+        sessionStorage.setItem("pendingEmail", res.data.email);
+        setRegisterData({ name: "", email: "", password: "" });
+        navigate("/verify", {
+          state: { email: res.data.email, justSent: res.status === 201 },
+        });
+        return;
+      }
+
+      // Cas de secours : aucune vérification demandée par le serveur
       setLoginData({ email: registerData.email, password: "" });
       setRegisterData({ name: "", email: "", password: "" });
       setSuccess("Compte créé ! Tu peux te connecter.");

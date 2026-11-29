@@ -1,0 +1,239 @@
+.verify-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.verify-container {
+  display: flex;
+  width: 768px;
+  max-width: 100%;
+  min-height: 480px;
+  background: var(--blanc);
+  border-radius: 30px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: verify-in 0.4s ease;
+}
+
+@keyframes verify-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.verify-form-side {
+  flex: 1.15;
+  display: flex;
+  min-width: 0;
+}
+
+.verify-form-side form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 36px;
+  text-align: center;
+}
+
+.verify-logo {
+  width: 76px;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.verify-form-side h1 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.verify-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texte-doux);
+  margin-bottom: 18px;
+}
+
+.verify-text strong {
+  color: var(--texte);
+  word-break: break-all;
+}
+
+.code-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.code-box {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  height: 56px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--texte);
+  background: var(--champ);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.code-box:focus {
+  border-color: var(--sauge);
+  background: var(--blanc);
+}
+
+.verify-message {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.verify-message.erreur {
+  color: var(--erreur);
+}
+
+.verify-message.info {
+  color: var(--succes);
+}
+
+.verify-btn {
+  margin-top: 16px;
+  padding: 11px 36px;
+  background: var(--noir);
+  color: var(--blanc);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.verify-btn:hover:not(:disabled) {
+  background: var(--noir-doux);
+}
+
+.verify-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.verify-link {
+  margin-top: 12px;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--texte);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.verify-link:disabled {
+  color: var(--texte-doux);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.mobile-back {
+  display: none;
+}
+
+/* Panneau noir */
+.verify-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  text-align: center;
+  color: var(--blanc);
+  background: linear-gradient(135deg, var(--noir), var(--noir-doux));
+  border-radius: 150px 0 0 100px;
+}
+
+.verify-side h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.verify-side p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sable);
+}
+
+.verify-side .verify-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.verify-ghost {
+  margin-top: 22px;
+  padding: 10px 28px;
+  background: transparent;
+  color: var(--blanc);
+  border: 1px solid var(--sable);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.verify-ghost:hover {
+  background: rgba(217, 207, 192, 0.15);
+}
+
+@media (max-width: 720px) {
+  .verify-side {
+    display: none;
+  }
+
+  .mobile-back {
+    display: inline-block;
+  }
+
+  .verify-form-side form {
+    padding: 28px 22px;
+  }
+
+  .code-row {
+    gap: 6px;
+  }
+
+  .code-box {
+    height: 52px;
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verify-container {
+    animation: none;
+  }
+}
