@@ -4,30 +4,6 @@ import API from "../services/api";
 import logo from "../assets/sagatask-logo.png";
 import "./AuthPage.css";
 
-const DEMO_TASKS = [
-  "Réviser le cours de Node.js",
-  "Envoyer le rapport",
-  "Séance de sport à 17 h",
-];
-
-// Petite démonstration animée (purement décorative)
-function TaskDemo() {
-  return (
-    <div className="task-demo" aria-hidden="true">
-      {DEMO_TASKS.map((label, i) => (
-        <div key={label} className="demo-row" style={{ "--i": i }}>
-          <div className="demo-check">
-            <svg viewBox="0 0 24 24">
-              <polyline points="5 12 10 17 19 7" />
-            </svg>
-          </div>
-          <div className="demo-label">{label}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function AuthPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -113,12 +89,7 @@ function AuthPage() {
   };
 
   return (
-        <div className="auth-page">
-      <div className="mobile-hero" aria-hidden="true">
-        <p className="mobile-hero-title">Organise tes journées</p>
-        <TaskDemo />
-      </div>
-
+    <div className="auth-page">
       <div className={`auth-container ${isSignUp ? "active" : ""}`}>
         {/* Formulaire d'inscription */}
         <div className="form-container sign-up">
@@ -206,7 +177,6 @@ function AuthPage() {
             <div className="toggle-panel toggle-left">
               <h1>Content de te revoir !</h1>
               <p>Connecte-toi pour retrouver toutes tes tâches.</p>
-              <TaskDemo />
               <button
                 type="button"
                 className="ghost"
@@ -218,7 +188,6 @@ function AuthPage() {
             <div className="toggle-panel toggle-right">
               <h1>Bienvenue !</h1>
               <p>Crée ton compte pour organiser tes journées.</p>
-              <TaskDemo />
               <button
                 type="button"
                 className="ghost"
